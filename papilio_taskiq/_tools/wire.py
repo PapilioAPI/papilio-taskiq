@@ -1,6 +1,6 @@
 from collections.abc import Callable, Iterable, Mapping
-from dataclasses import dataclass
-from inspect import Signature
+from dataclasses import dataclass, field
+from inspect import Parameter, Signature
 
 WIRE_ARGUMENTS_ATTR = "__papilio_wire_arguments__"
 
@@ -9,9 +9,19 @@ WIRE_ARGUMENTS_ATTR = "__papilio_wire_arguments__"
 class WireArguments:
     signature: Signature
     dependencies: tuple[str, ...]
+    _arity: int = field(init=False, repr=False, compare=False)
+
+    def __post_init__(self) -> None:
+        # All positional slots filled is a complete call for these signatures.
+        params = self.signature.parameters.values()
+        positional = (Parameter.POSITIONAL_ONLY, Parameter.POSITIONAL_OR_KEYWORD)
+        size = len(params) if all(p.kind in positional for p in params) else -1
+        object.__setattr__(self, "_arity", size)
 
     def validate(self, args: tuple[object, ...], kwargs: Mapping[str, object]) -> None:
-        if any(name in kwargs for name in self.dependencies):
+        if not kwargs and len(args) == self._arity:
+            return
+        if kwargs and any(name in kwargs for name in self.dependencies):
             raise TypeError("Dishka task dependencies are provided by the worker.")
         self.signature.bind(*args, **kwargs)
 

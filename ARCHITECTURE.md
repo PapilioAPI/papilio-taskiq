@@ -23,3 +23,7 @@ graph LR
 ## Import migration
 
 This project owns the `taskiq` functionality extracted from `papilio-tasks`. Import it through `papilio_taskiq`. [See usage](docs/README.md).
+
+## Registration and dispatch
+
+The three Redis transports share route resolution and registration. Each transport constructs its own native broker. A worker dependency is excluded from the sender signature at registration. Calls that fill every positional slot in a positional signature need only an argument count check. Defaults, keyword arguments and variadic signatures still use Python signature binding.
