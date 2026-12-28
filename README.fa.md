@@ -4,26 +4,41 @@
     <img src="assets/banner-light.svg" width="540" alt="Papilio Taskiq">
   </picture>
   <h1>Papilio Taskiq</h1>
-  <p dir="rtl">ارسال، زمان‌بندی، اجرا و پیگیری نتیجهٔ کارها در Taskiq</p>
-
-[English](README.md) · [برنامهٔ آزمون](tests/README.md) · [MIT](LICENSE)
-
 </div>
 
-## وضعیت توسعه
+[English](README.md) · [راهنما](docs/README.md) · [معماری](ARCHITECTURE.md) · [مشارکت](CONTRIBUTING.md) · [امنیت](SECURITY.md) · [MIT](LICENSE)
 
-این مخزن خصوصی فعلاً ساختار اولیهٔ بسته را برای پایتون ۳.۱۱ و بالاتر دارد.
-رابط برنامه‌نویسی هنوز در مرحلهٔ طراحی است.
+ارسال کار، اجرای ورکر، زمان‌بندی و خواندن نتیجه با بروکرهای Taskiq.
 
-[پیاده‌سازی فعلی](https://github.com/PapilioAPI/papilio-tasks/tree/main/papilio_tasks/taskiq)
+برنامهٔ زمانی، صف و محل نتیجه را تعیین کنید. زمان‌بند کارهای موعدرسیده را ارسال می‌کند و پردازشگر آن‌ها را اجرا می‌کند.
 
-## نصب محلی
+## نصب از سورس
 
-این دستورها را در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
+نسخهٔ توسعه • پایتون >=3.11. در محیط مجازی و از ریشهٔ مخزن اجرا کنید.
 
 ```sh
-python -m pip install .
-python -c "import papilio_taskiq"
+python -m pip install "papilio-cli @ git+https://github.com/PapilioAPI/papilio-cli.git@main" .
 ```
 
-در صورت موفقیت، دستور دوم بدون نمایش پیام پایان می‌یابد.
+وابستگی‌های خانواده از شاخهٔ اصلی دریافت می‌شوند. برای نصب تکرارپذیر، شناسهٔ کامیت را جایگزین `main` کنید.
+
+## نمونه
+
+```python
+from papilio_taskiq import Cron
+
+daily = Cron("0 1 * * *")
+assert daily.expression == "0 1 * * *"
+```
+
+## امکانات اختیاری
+
+`zmq`, `rabbit`, `dishka`, `rabbit-dishka`, `redis`, `nats`, `kafka`, `sqs`, `aio-sqs`, `postgresql`, `postgres-schedule`, `ydb`, `service-bus`, `all`
+
+نمونهٔ نصب
+
+```sh
+python -m pip install "papilio-cli @ git+https://github.com/PapilioAPI/papilio-cli.git@main" ".[zmq]"
+```
+
+[راهنمای استفاده و تنظیمات](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-taskiq/issues)
