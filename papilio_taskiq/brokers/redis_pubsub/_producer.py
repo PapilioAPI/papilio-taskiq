@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from taskiq import AsyncBroker
 
 from ..._tools.publishing import TaskProducer, publication
-from ._router import Route
+from .._redis import Route
 
 
 class RedisPubSubProducer(TaskProducer):

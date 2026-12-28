@@ -1,19 +1,13 @@
 from collections.abc import Sequence
 from contextlib import AbstractAsyncContextManager
-from types import FunctionType
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Protocol
 
 from ... import schedulers
-from ..._tools.registration import (
-    RouteTable,
-    copy_task_function,
-    registration_name,
-    registration_options,
-)
-from ...schedulers._inline import store_inline_schedules
+from ..._tools.registration import RouteTable
+from .._redis import RedisRouter, Route, register, routes
 from ._native import ListQueueBroker, ListQueueClusterBroker
 from ._producer import RedisListProducer, open_producer
-from ._router import RedisListRouter, Route
 from ._sentinel import ListQueueSentinelBroker
 
 if TYPE_CHECKING:
@@ -30,6 +24,11 @@ def _named_queue(queue: str) -> str:
     if not queue:
         raise ValueError("RedisListApp requires a named Redis destination.")
     return queue
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class RedisListRouter(RedisRouter):
+    """Collect tasks for the Redis list transport."""
 
 
 class RedisListApp:
@@ -53,20 +52,8 @@ class RedisListApp:
 
     def include_router(self, router: RedisListRouter) -> None:
         """Resolve task, router and application defaults in that order."""
-        queue = self._queue if router.queue is None else _named_queue(router.queue)
-        routes: list[Route] = []
-        for declaration in router.declarations:
-            handler = declaration.handler
-            options = declaration.options
-            name = registration_name(handler, options)
-            override = declaration.queue
-            destination = queue if override is None else _named_queue(override)
-            schedule, labels = registration_options(
-                name, options, route_labels={"queue_name"}
-            )
-            route = Route(handler, name, destination, schedule, labels)
-            routes.append(route)
-        self._routes.include(routes)
+        declared = routes(router, self._queue, _named_queue)
+        self._routes.include(declared)
 
     def create_broker(self, *, queue: str | None = None) -> NativeBroker:
         """Create a native worker broker for its configured destination or streams."""
@@ -76,24 +63,10 @@ class RedisListApp:
             raise ValueError(
                 f"Redis worker factory must configure {selected!r} as its queue."
             )
-        routes = [
+        matching = (
             route for route in self._routes.by_name.values() if route.queue == selected
-        ]
-        if not routes:
-            raise ValueError(f"No tasks are registered for Redis worker {selected!r}.")
-        for route in routes:
-            handler = route.handler
-            if not isinstance(handler, FunctionType):
-                raise TypeError("RedisListRouter requires Python task functions.")
-            task = copy_task_function(handler)
-            broker.register_task(
-                task, task_name=route.name, queue_name=route.queue, **route.labels
-            )
-        inline = {
-            route.name: route.schedule for route in routes if route.schedule is not None
-        }
-        if inline:
-            store_inline_schedules(broker, inline)
+        )
+        register(broker, matching, selected)
         return broker
 
     def create_scheduler(
