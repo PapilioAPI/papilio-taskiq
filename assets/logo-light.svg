@@ -8,10 +8,10 @@
       <stop stop-color="#293841"/><stop offset="1" stop-color="#13222a"/>
     </linearGradient>
     <linearGradient id="accent" x1="0" x2="100%" y1="100%" y2="0">
-      <stop stop-color="#2b1a9e"/><stop offset="1" stop-color="#971fbd"/>
+      <stop stop-color="#6c14c5"/><stop offset="1" stop-color="#6c109e"/>
     </linearGradient>
     <linearGradient id="word-accent" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="23">
-      <stop stop-color="#2b1a9e"/><stop offset="1" stop-color="#971fbd"/>
+      <stop stop-color="#6c14c5"/><stop offset="1" stop-color="#6c109e"/>
     </linearGradient>
   </defs>
   <g fill="url(#family)">
@@ -21,7 +21,7 @@
     <path d="M227 238c7-32 19-56 49-72 37-19 74-24 110-44-11 48-40 76-84 89-23 7-51 9-75 27Z"/>
   </g>
   <path d="M227 190c-1-38 17-70 54-95 40-27 90-44 152-72-6 44-31 81-71 101-26 13-54 21-83 34-21 9-38 19-52 32Z" fill="url(#accent)"/>
-  <g transform="translate(331 105) rotate(-23)" fill="none" stroke="#e9faff" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-16 -9H6M1 -15L7 -9L1 -3M16 9H-6M-1 3L-7 9L-1 15"/>
+  <g transform="translate(329 100) rotate(-23) scale(1.38)" fill="none" stroke="#ffffff" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 0A13 13 0 1 0 -13 0A13 13 0 1 0 13 0M-6 0L-1 5 7 -5"/>
   </g>
 </svg>
