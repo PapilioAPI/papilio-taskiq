@@ -1,7 +1,7 @@
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.svg">
-    <img src="assets/banner-light.svg" width="540" alt="Papilio Taskiq">
+    <img src="assets/banner-light.svg" width="1120" alt="Papilio Taskiq">
   </picture>
   <h1>Papilio Taskiq</h1>
 </div>
@@ -12,9 +12,9 @@ Publish work, run workers, schedule recurring tasks and read results with Taskiq
 
 Define a schedule, then choose a broker and result backend. A worker executes tasks and the scheduler submits due runs.
 
-## Install from source
+## Install from a checkout
 
-Development build • Python >=3.11. Run in a virtual environment from the repository root.
+Python >=3.11 · Run from the repository root in a virtual environment.
 
 ```sh
 python -m pip install "papilio-cli @ git+https://github.com/PapilioAPI/papilio-cli.git@main" .
@@ -40,5 +40,9 @@ Example installation
 ```sh
 python -m pip install "papilio-cli @ git+https://github.com/PapilioAPI/papilio-cli.git@main" ".[zmq]"
 ```
+
+## Related packages
+
+[`papilio-celery`](https://github.com/PapilioAPI/papilio-celery) · [`papilio-faststream`](https://github.com/PapilioAPI/papilio-faststream) · [`papilio-redis`](https://github.com/PapilioAPI/papilio-redis) · [All Papilio packages](https://github.com/PapilioAPI/papilio#explore-the-ecosystem)
 
 [Usage and configuration](docs/README.md) · [GitHub Issues](https://github.com/PapilioAPI/papilio-taskiq/issues)
