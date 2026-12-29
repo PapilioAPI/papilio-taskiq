@@ -4,13 +4,13 @@ build-backend = "hatchling.build"
 
 [project]
 name = "papilio-taskiq"
-version = "0.1.0"
+version = "0.0.1"
 description = "Task publishing, scheduling, workers and results for Taskiq"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
-dependencies = ["taskiq>=0.13,<0.14", "papilio-cli==0.1.0"]
+dependencies = ["taskiq>=0.13,<0.14", "papilio-cli==0.0.1"]
 
 [project.urls]
 Source = "https://github.com/PapilioAPI/papilio-taskiq"
